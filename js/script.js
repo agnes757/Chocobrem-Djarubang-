@@ -397,7 +397,7 @@
       host.innerHTML = '<div class="cart-layout"><div><a class="back-link" href="keranjang.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Kembali ke keranjang</a>' +
         '<form class="form-card" id="checkout-form" novalidate><h2>Data Pemesan</h2>' +
         field('nama', 'Nama pelanggan', 'text', 'Nama lengkap', 'name', 'Nama wajib diisi.') +
-        field('hp', 'Nomor WhatsApp', 'tel', 'Contoh: 081234567890', 'tel', 'Masukkan nomor yang valid: diawali 08, hanya angka, maksimal 13 angka.', 'Admin akan menghubungi nomor ini untuk konfirmasi.') +
+        field('hp', 'Nomor WhatsApp', 'tel', 'Contoh: 081234567890', 'tel', 'Masukkan nomor yang valid: diawali 08, hanya angka, minimal 11 dan maksimal 13 angka.', 'Admin akan menghubungi nomor ini untuk konfirmasi.') +
         '<div class="field" id="g-alamat"><label for="f-alamat">Alamat pengiriman</label><textarea id="f-alamat" name="alamat" autocomplete="street-address" placeholder="Jalan, nomor, kelurahan, kecamatan, kota, kode pos" required></textarea><p class="field-error" id="e-alamat">Alamat pengiriman wajib diisi.</p></div>' +
         '<div class="field" id="g-catatan"><label for="f-catatan">Catatan pesanan <small>(opsional)</small></label><textarea id="f-catatan" name="catatan" placeholder="Contoh: mohon dikemas aman untuk hadiah"></textarea></div>' +
         '<button type="submit" class="btn btn-primary btn-block">' + ICON.wa + 'Pesan melalui WhatsApp</button>' +
@@ -425,7 +425,7 @@
       e.preventDefault();
       var d = { nama: $('#f-nama').value.trim(), hp: $('#f-hp').value.trim(), alamat: $('#f-alamat').value.trim(), catatan: $('#f-catatan').value.trim() };
       var digits = d.hp.replace(/[^\d]/g, '');
-      var bad = { nama: !d.nama, hp: !/^08\d{7,11}$/.test(d.hp), alamat: !d.alamat };
+      var bad = { nama: !d.nama, hp: !/^0\d{11,13}$/.test(d.hp), alamat: !d.alamat };
       var firstBad = null;
       ['nama', 'hp', 'alamat'].forEach(function (k) {
         $('#g-' + k).classList.toggle('has-error', bad[k]);
